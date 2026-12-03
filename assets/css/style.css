@@ -951,7 +951,11 @@ main {
   100% { transform: scale(1); }
 }
 
-.project-item > a { width: 100%; }
+.project-img > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
 .project-img {
   position: relative;
@@ -974,7 +978,8 @@ main {
   transition: var(--transition-1);
 }
 
-.project-item > a:hover .project-img::before { background: hsla(0, 0%, 0%, 0.5); }
+.project-img > a:hover .project-img::before,
+.project-img:hover .project-img::before { background: hsla(0, 0%, 0%, 0.5); }
 
 .project-item-icon-box {
   --scale: 0.8;
@@ -993,7 +998,7 @@ main {
   transition: var(--transition-1);
 }
 
-.project-item > a:hover .project-item-icon-box {
+.project-img > a:hover .project-item-icon-box {
   --scale: 1;
   opacity: 1;
 }
@@ -1007,7 +1012,7 @@ main {
   transition: var(--transition-1);
 }
 
-.project-item > a:hover img { transform: scale(1.1); }
+.project-img > a:hover img { transform: scale(1.1); }
 
 .project-title,
 .project-category { margin-left: 10px; }
@@ -1024,6 +1029,40 @@ main {
   color: var(--light-gray-70);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 10px 0;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--jet, hsl(240, 1%, 22%));
+  border-radius: 8px;
+  background: var(--onyx, hsl(240, 1%, 17%));
+  color: var(--light-gray, hsl(0, 0%, 84%));
+  font-size: var(--fs-7, 13px);
+  font-weight: var(--fw-400);
+  line-height: 1.4;
+  transition: var(--transition-1);
+}
+
+.project-link ion-icon { font-size: 14px; }
+
+.project-link:hover {
+  color: var(--orange-yellow-crayola);
+  border-color: var(--orange-yellow-crayola);
+}
+
+.project-link--demo {
+  color: var(--orange-yellow-crayola);
+  border-color: hsla(45, 100%, 72%, 0.45);
 }
 
 
